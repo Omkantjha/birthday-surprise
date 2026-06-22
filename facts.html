@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Facts 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<nav>
+  <a href="index.html"><button id="nav-wish">🎂 Wish</button></a>
+  <a href="roast.html"><button id="nav-roast">🔥 Roast</button></a>
+  <a href="photos.html"><button id="nav-photos">📸 Photos</button></a>
+  <a href="jokes.html"><button id="nav-jokes">😂 Jokes</button></a>
+  <a href="quiz.html"><button id="nav-quiz">❓ Quiz</button></a>
+  <a href="gyan.html"><button id="nav-gyan">🧠 Gyan</button></a>
+  <a href="facts.html"><button id="nav-facts">🎉 Fun Facts</button></a>
+</nav>
+
+<div class="page active" id="page-facts">
+
+<h2 class="page-title">🎉 Fun Facts About Birthday Girl</h2>
+<p class="subtitle">100% scientifically accurate* <br/><span style="font-size:0.75rem;">(*may not be accurate)</span></p>
+<div class="fact-item">
+<div class="fact-num">01</div>
+<div class="fact-text">Sanvi can <strong>sleep through any alarm</strong> known to mankind. Scientists believe her body has evolved to be immune to all notification sounds before 10 AM.</div>
+</div>
+<div class="fact-item">
+<div class="fact-num">02</div>
+<div class="fact-text">Sanvi has a <strong>sixth sense for food</strong>. She can detect when someone nearby has ordered something good from 3 floors away. Scientists call it "hunger radar."</div>
+</div>
+<div class="fact-item">
+<div class="fact-num">03</div>
+<div class="fact-text">Sanvi's <strong>vibe is unmatched</strong>. Jaha jati waha vibe set ho jati. 👑</div>
+</div>
+<div class="fact-item">
+<div class="fact-num">04</div>
+<div class="fact-text">Despite all evidence, she <strong>looks amazing every single time</strong> she finally does show up. Infuriating and impressive simultaneously.</div>
+</div>
+<div class="awards-container">
+<h3 style="color: var(--yellow); margin-bottom: 16px; text-align:center; font-size:1rem;">🏆 Official Awards</h3>
+<div class="award-card">
+<div class="award-trophy">🏆</div>
+<div class="award-title">Best Excuse Giver of the Year</div>
+<div class="award-desc">For consistently coming up with new and creative reasons to not do the thing.</div>
+</div>
+<div class="award-card">
+<div class="award-trophy">👑</div>
+<div class="award-title">Queen of Late Arrivals (But Slay Every Time)</div>
+<div class="award-desc">Late? Yes. Worth the wait? Unfortunately also yes.</div>
+</div>
+<div class="award-card">
+<div class="award-trophy">😴</div>
+<div class="award-title">Sleep Olympics Gold Medalist</div>
+<div class="award-desc">Undefeated. Unmatched. Unbothered. Asleep.</div>
+</div>
+<div class="award-card">
+<div class="award-trophy">💫</div>
+<div class="award-title">Most Beautiful — Certified &amp; Official</div>
+<div class="award-desc">Not just on good days. Not just with filters. Always. Every single time. Don't argue with facts.</div>
+</div>
+<div class="award-card">
+<div class="award-trophy">🌍</div>
+<div class="award-title">Duniya Ki Sabse Achi Insaan</div>
+<div class="award-desc">Ye award sirf ek hi baar diya jaata hai. Aur wo Sanvi ko milta hai. No competition. Case closed. 💜</div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+  function createConfetti() {
+    const container = document.getElementById('confetti');
+    if (!container) return;
+    const colors = ['#ff6eb4','#a855f7','#ffd700','#ff8c42','#00ff88','#00cfff'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 10 + 6) + 'px';
+      piece.style.height = (Math.random() * 10 + 6) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      piece.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(piece);
+    }
+  }
+  createConfetti();
+
+
+// Highlight active nav
+(function() {
+  const page = 'facts.html';
+  const links = document.querySelectorAll('nav a');
+  links.forEach(a => {
+    if (a.href.includes(page)) a.classList.add('active');
+  });
+})();
+
+
+</script>
+</body>
+</html>

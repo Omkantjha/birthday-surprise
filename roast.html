@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roast of Sanvi 🔥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<nav>
+  <a href="index.html"><button id="nav-wish">🎂 Wish</button></a>
+  <a href="roast.html"><button id="nav-roast">🔥 Roast</button></a>
+  <a href="photos.html"><button id="nav-photos">📸 Photos</button></a>
+  <a href="jokes.html"><button id="nav-jokes">😂 Jokes</button></a>
+  <a href="quiz.html"><button id="nav-quiz">❓ Quiz</button></a>
+  <a href="gyan.html"><button id="nav-gyan">🧠 Gyan</button></a>
+  <a href="facts.html"><button id="nav-facts">🎉 Fun Facts</button></a>
+</nav>
+
+<div class="page active" id="page-roast">
+
+<h2 class="page-title">🔥 A Little Roast from host 🔥</h2>
+<p style="text-align:center; color:#888; margin-bottom:24px; font-size:0.85rem;">With love... mostly 😈</p>
+<div class="roast-card">
+<div class="roast-emoji">😴</div>
+<div>
+<h3>Sleep Schedule: LEGENDARY</h3>
+<p>Sanvi's relationship with her bed is the most committed relationship she's ever had. Scientists are still studying how someone can sleep 12 hours and still wake up tired. NASA wants to study her energy conservation techniques.</p>
+</div>
+</div>
+<div class="roast-card">
+<div class="roast-emoji">⏰</div>
+<div>
+<h3>Time Management: "It's Coming"</h3>
+<p>Sanvi once said "5 minutes" and showed up 45 minutes later fully ready, looking amazing, with zero guilt. The audacity. The talent. We stan.</p>
+</div>
+</div>
+<div class="roast-card">
+<div class="roast-emoji">📋</div>
+<div>
+<h3>Procrastination PhD</h3>
+<p>If "I'll do it later" was a degree, Sanvi would have a gold medal, a PhD, and an honorary doctorate. The task? Still pending. The deadline? "Dekh lenge."</p>
+</div>
+</div>
+<div style="text-align:center; margin-top:20px; color:#888; font-size:0.85rem;">
+    But but apart YOU ARE AWESOME 🔥 hai. Happy Birthday! 🎂
+  </div>
+
+</div>
+
+<script>
+
+  function createConfetti() {
+    const container = document.getElementById('confetti');
+    if (!container) return;
+    const colors = ['#ff6eb4','#a855f7','#ffd700','#ff8c42','#00ff88','#00cfff'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 10 + 6) + 'px';
+      piece.style.height = (Math.random() * 10 + 6) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      piece.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(piece);
+    }
+  }
+  createConfetti();
+
+
+// Highlight active nav
+(function() {
+  const page = 'roast.html';
+  const links = document.querySelectorAll('nav a');
+  links.forEach(a => {
+    if (a.href.includes(page)) a.classList.add('active');
+  });
+})();
+
+
+</script>
+</body>
+</html>

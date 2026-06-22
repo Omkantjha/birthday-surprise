@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz ❓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<nav>
+  <a href="index.html"><button id="nav-wish">🎂 Wish</button></a>
+  <a href="roast.html"><button id="nav-roast">🔥 Roast</button></a>
+  <a href="photos.html"><button id="nav-photos">📸 Photos</button></a>
+  <a href="jokes.html"><button id="nav-jokes">😂 Jokes</button></a>
+  <a href="quiz.html"><button id="nav-quiz">❓ Quiz</button></a>
+  <a href="gyan.html"><button id="nav-gyan">🧠 Gyan</button></a>
+  <a href="facts.html"><button id="nav-facts">🎉 Fun Facts</button></a>
+</nav>
+
+<div class="page active" id="page-quiz">
+
+<h2 class="page-title">❓ How Well Do You Know Yourself?</h2>
+<p style="text-align:center; color:#888; margin-bottom:24px; font-size:0.85rem;">A quiz by someone who knows you too well 😏</p>
+<div class="score-display" id="scoreDisplay">Score: 0 / 4</div>
+<div class="quiz-container" id="quizContainer">
+<div class="quiz-question" data-answer="2">
+<h3>Q1. Alarm lagayi 7 baje. Tu uthti kab hai?</h3>
+<div class="quiz-options">
+<div class="quiz-option" onclick="answer(this, 0)">7:00 AM sharp! Main disciplined hu.</div>
+<div class="quiz-option" onclick="answer(this, 1)">7:30 AM, bas ek snooze.</div>
+<div class="quiz-option" onclick="answer(this, 2)">10 AM+ aur phir bhi thoda aur.</div>
+<div class="quiz-option" onclick="answer(this, 3)">Alarm? Maine kab lagayi?</div>
+</div>
+</div>
+<div class="quiz-question" data-answer="3">
+<h3>Q2. Koi kaam diya. Tu kab karti hai?</h3>
+<div class="quiz-options">
+<div class="quiz-option" onclick="answer(this, 0)">Turant shuru karti hu.</div>
+<div class="quiz-option" onclick="answer(this, 1)">Thodi der baad.</div>
+<div class="quiz-option" onclick="answer(this, 2)">Kal pakka.</div>
+<div class="quiz-option" onclick="answer(this, 3)">Deadline se 10 min pehle, pressure mein best kaam hota hai.</div>
+</div>
+</div>
+<div class="quiz-question" data-answer="2">
+<h3>Q4. "5 minute mein ready ho jaaungi" matlab?</h3>
+<div class="quiz-options">
+<div class="quiz-option" onclick="answer(this, 0)">Literally 5 minutes.</div>
+<div class="quiz-option" onclick="answer(this, 1)">15-20 minutes.</div>
+<div class="quiz-option" onclick="answer(this, 2)">45 min+ but ekdum perfect look ke saath.</div>
+<div class="quiz-option" onclick="answer(this, 3)">Timeless concept hai, count nahi karte.</div>
+</div>
+</div>
+<div class="quiz-question" data-answer="2">
+<h3>Q3. Agar tumse koi help mange toh kya karogi?</h3>
+<div class="quiz-options">
+<div class="quiz-option" onclick="answer(this, 0)">Help karungi</div>
+<div class="quiz-option" onclick="answer(this, 1)">Try karungi help karne ko</div>
+<div class="quiz-option" onclick="answer(this, 2)">Nahi karungi, I'm just too slay 💅</div>
+<div class="quiz-option" onclick="answer(this, 3)">Thoda sa help karke side hat jaungi</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+  function createConfetti() {
+    const container = document.getElementById('confetti');
+    if (!container) return;
+    const colors = ['#ff6eb4','#a855f7','#ffd700','#ff8c42','#00ff88','#00cfff'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 10 + 6) + 'px';
+      piece.style.height = (Math.random() * 10 + 6) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      piece.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(piece);
+    }
+  }
+  createConfetti();
+
+
+// Highlight active nav
+(function() {
+  const page = 'quiz.html';
+  const links = document.querySelectorAll('nav a');
+  links.forEach(a => {
+    if (a.href.includes(page)) a.classList.add('active');
+  });
+})();
+
+
+  let score = 0;
+  let answered = [];
+
+  function answer(el, selectedIdx) {
+    const question = el.closest('.quiz-question');
+    const qIdx = Array.from(document.querySelectorAll('.quiz-question')).indexOf(question);
+    if (answered.includes(qIdx)) return;
+    answered.push(qIdx);
+
+    const correct = parseInt(question.dataset.answer);
+    const options = question.querySelectorAll('.quiz-option');
+
+    options[correct].classList.add('correct');
+    if (selectedIdx !== correct) {
+      el.classList.add('wrong');
+    } else {
+      score++;
+    }
+
+    document.getElementById('scoreDisplay').textContent = 'Score: ' + score + ' / 4';
+    options.forEach(o => o.style.pointerEvents = 'none');
+
+    if (answered.length === 4) {
+      setTimeout(() => {
+        let msg = score <= 1 ? "Bhai tune apne aap ko nahi pehchana 😂" :
+                  score <= 3 ? "Theek theek! Self-awareness developing hai 😄" :
+                  "Wow! Tu khud ko jaanti hai... ya cheat kiya? 🤔";
+        document.getElementById('scoreDisplay').textContent = 'Final Score: ' + score + '/4 — ' + msg;
+      }, 500);
+    }
+  }
+
+</script>
+</body>
+</html>

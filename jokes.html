@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside Jokes 😂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<nav>
+  <a href="index.html"><button id="nav-wish">🎂 Wish</button></a>
+  <a href="roast.html"><button id="nav-roast">🔥 Roast</button></a>
+  <a href="photos.html"><button id="nav-photos">📸 Photos</button></a>
+  <a href="jokes.html"><button id="nav-jokes">😂 Jokes</button></a>
+  <a href="quiz.html"><button id="nav-quiz">❓ Quiz</button></a>
+  <a href="gyan.html"><button id="nav-gyan">🧠 Gyan</button></a>
+  <a href="facts.html"><button id="nav-facts">🎉 Fun Facts</button></a>
+</nav>
+
+<div class="page active" id="page-jokes">
+
+<h2 class="page-title">😂 Inside Jokes</h2>
+<p class="subtitle">Only we get it 🤫</p>
+<div class="joke-card">
+<h3>🍺 The Grand Alcohol Plan</h3>
+<p>The plan was made. The determination was there. The execution? Pending since forever. Same energy as the assignments. 😂</p>
+</div>
+<div class="joke-card highlight">
+<h3 style="color: var(--yellow);">📚 Great College Tutorial</h3>
+<p>Tutorial ban hi kar dena chahiye taaki phir pure din padai ho ske.. 😂</p>
+</div>
+
+</div>
+
+<script>
+
+  function createConfetti() {
+    const container = document.getElementById('confetti');
+    if (!container) return;
+    const colors = ['#ff6eb4','#a855f7','#ffd700','#ff8c42','#00ff88','#00cfff'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 10 + 6) + 'px';
+      piece.style.height = (Math.random() * 10 + 6) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      piece.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(piece);
+    }
+  }
+  createConfetti();
+
+
+// Highlight active nav
+(function() {
+  const page = 'jokes.html';
+  const links = document.querySelectorAll('nav a');
+  links.forEach(a => {
+    if (a.href.includes(page)) a.classList.add('active');
+  });
+})();
+
+
+</script>
+</body>
+</html>
